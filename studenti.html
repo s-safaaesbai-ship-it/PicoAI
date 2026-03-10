@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studenti - Gruppo PicoAI</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ---------------- Reset Base ---------------- */
+* {margin:0;padding:0;box-sizing:border-box;}
+body {font-family:'Inter',sans-serif;background:#f5f4f1;color:#222;line-height:1.6;overflow-x:hidden;transition:background 0.5s,color 0.5s;}
+#stars {position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.star {position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:rise linear infinite;}
+@keyframes rise {0% {transform: translateY(0);opacity:1;}100% {transform:translateY(-120vh);opacity:0;}}
+
+/* ---------------- Tema Notte ---------------- */
+body.dark-theme {background:#111;color:#fff;}
+body.dark-theme .hero::after {background: rgba(0,0,0,0.6);}
+body.dark-theme .block, body.dark-theme .animated-block {background:#222;color:#fff;box-shadow:0 8px 20px rgba(255,255,255,0.1);}
+body.dark-theme .btn-primary {background:#444;color:#fff;}
+body.dark-theme .line, body.dark-theme .line-vertical {background:#fff;}
+
+/* ---------------- Navbar ---------------- */
+.top-bar {background:#1b1b1b;position:sticky;top:0;z-index:100;padding:0.8rem 0;}
+.nav-container {display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:0 2rem;}
+.logo {display:flex;align-items:center;gap:0.5rem;font-family:'Playfair Display',serif;font-weight:900;font-size:1.8rem;color:#fdfcf8;}
+.logo-img {height:40px;width:auto;}
+.navbar ul.nav-links {display:flex;gap:2rem;list-style:none;}
+.navbar a {color:#fdfcf8;text-decoration:none;font-weight:600;font-size:1.1rem;transition:color 0.3s, transform 0.2s;}
+.navbar a:hover {color:#d3c9b6;transform:scale(1.05);}
+.lang-dropdown {position:relative;}
+.lang-btn {background:none;border:none;color:#fdfcf8;font-weight:600;cursor:pointer;padding:0.3rem 0.6rem;font-size:1rem;}
+.lang-menu {position:absolute;top:120%;right:0;background:#222;border-radius:8px;list-style:none;display:none;overflow:hidden;min-width:100px;box-shadow:0 5px 15px rgba(0,0,0,0.3);}
+.lang-menu li {padding:0.5rem 1rem;cursor:pointer;transition:background 0.3s;}
+.lang-menu li:hover{background:#444;}
+.lang-dropdown.active .lang-menu{display:block;}
+.hamburger {display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;z-index:1001;}
+.hamburger span {display:block;width:25px;height:3px;background:#fdfcf8;border-radius:2px;transition:0.3s;}
+@media(max-width:768px){.navbar ul.nav-links{position:fixed;top:0;right:-100%;height:100vh;width:70%;background:#1b1b1b;flex-direction:column;padding-top:4rem;gap:2rem;transition:right 0.3s ease;z-index:1000;}.navbar.active ul.nav-links{right:0;}.hamburger{display:flex;}.lang-dropdown{display:none;}}
+
+/* ---------------- Hero ---------------- */
+.hero {height:30vh;display:flex;justify-content:center;align-items:center;text-align:center;position:relative;background:url('https://images.unsplash.com/photo-1521790366075-5b3a3a3fa2f5?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat fixed;}
+.hero::after {content:'';position:absolute;inset:0;background:rgba(0,0,0,0.25);}
+.hero-content {position:relative;z-index:1;max-width:700px;}
+.hero-content h1 {font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);color:#fff;font-weight:900;margin-bottom:1rem;text-shadow:2px 2px 10px rgba(0,0,0,0.4);}
+
+/* ---------------- Blocco animato progetto ---------------- */
+.animated-block {padding:2rem 2rem;background:#e8e4da;border-radius:12px;max-width:900px;margin:3rem auto;box-shadow:0 6px 15px rgba(0,0,0,0.1);opacity:0;transform:translateY(30px);transition:all 1s ease;}
+.animated-block.fade-in {opacity:1;transform:translateY(0);}
+.animated-block h2 {font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:1rem;color:#222;}
+.animated-block p {font-size:1.2rem;color:#333;line-height:1.8;}
+.animated-block ul {list-style:disc;padding-left:1.5rem;color:#333;}
+
+/* ---------------- Organigramma ---------------- */
+.org-container {display:flex;flex-direction:column;align-items:center;margin:3rem auto;position:relative;max-width:1200px;z-index:1;}
+.block {background:#e8e4da;padding:2rem 1.5rem;border-radius:12px;box-shadow:0 6px 15px rgba(0,0,0,0.1);text-align:center;min-width:200px;transition:all 0.3s;margin:1rem;}
+.block h3{font-family:'Playfair Display',serif;color:#222;margin-bottom:0.5rem;}
+.block ul {list-style:disc;padding-left:1.5rem;color:#5a4e42;text-align:left;}
+.level {display:flex;justify-content:center;align-items:flex-start;gap:2rem;position:relative;}
+.line {position:absolute;height:2px;background:#222;width:2rem;top:50%;left:50%;transform:translate(-50%,-50%);}
+.line-vertical {width:2px;height:2rem;margin:0 auto;background:#222;}
+
+/* ---------------- Footer ---------------- */
+footer {background:#1b1b1b;color:#fdfcf8;padding:2rem 0;text-align:center;}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<header class="top-bar">
+<div class="nav-container">
+<div class="logo">
+  <img src="https://trello.com/1/cards/69ae7be875113b0b1b3698a0/attachments/69aec22692a8f9a75b82d0fa/download/ChatGPT_Image_9_mar_2026%2C_13_49_44.png" class="logo-img" alt="Logo Virtual School Tour">
+  <span>Virtual School Tour</span>
+</div>
+<nav class="navbar">
+<ul class="nav-links">
+<li><a href="index.html" data-lang-it="Home" data-lang-en="Home" data-lang-de="Startseite">Home</a></li>
+<li><a href="tour.html" data-lang-it="start-up" data-lang-en="start-up" data-lang-de="start-up">Start-Up</a></li>
+<li><a href="studenti.html" data-lang-it="Studenti" data-lang-en="Students" data-lang-de="Schüler">Studenti</a></li>
+</ul>
+</nav>
+<div class="lang-dropdown">
+
+</ul>
+</div>
+<button class="hamburger"><span></span><span></span><span></span></button>
+<button id="theme-toggle">🌙</button>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<h1 data-lang-it="Studenti - Gruppo PicoAI" data-lang-en="Students - PicoAI Group" data-lang-de="Schüler - PicoAI Gruppe">
+Studenti - Gruppo PicoAI
+</h1>
+</div>
+</section>
+
+<section class="animated-block fade-in">
+<h2>Il Progetto</h2>
+<p>
+Il Gruppo PicoAI è un team composto dagli studenti e studentessa dell'indirizzo Informatica e telecomunicazioni, del terzo quarto anno. Il team sotto la guida del Producer e del Co-Producer si è suddiviso il lavoro.
+Grazie alla collaborazione è stato possibile portare avanti il progetto simulando il funzionamento di una vera start-up tecnologica.
+</p>
+</section>
+
+<section class="org-container">
+  <div class="block">
+    <h3>Producer</h3>
+    <ul><li>Balcau David</li></ul>
+  </div>
+  <div class="line-vertical"></div>
+  <div class="level">
+    <div class="block">
+      <h3>Co-Producer</h3>
+      <ul><li>Trainotti Mirko</li></ul>
+    </div>
+  </div>
+  <div class="line-vertical"></div>
+  <div class="level">
+    <div class="block">
+      <h3>3ª Superiore</h3>
+      <ul>
+        <li>Bernardi Michelangelo</li><li>Bononi Ruben</li><li>Charaf Adam</li><li>Fauri Dennys</li>
+        <li>Hiba Taha</li><li>Inama Alessandro</li><li>Rizzardi Travis</li><li>Taller Gabriel</li>
+      </ul>
+    </div>
+    <div class="block">
+      <h3>4ª Superiore</h3>
+      <ul>
+        <li>Angeli Desirè</li><li>Battan Thomas</li><li>Caro Martin</li><li>Colangelo Fabrizio</li><li>Dal poggetto Jacopo</li>
+        <li>Dobrovic Julia</li><li>Safaa Es Bai</li><li>Webber Tobias</li><li>Zucal Simone</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+<p>&copy; 2026 Virtual School Tour</p>
+</footer>
+
+<script>
+// Tema notte/giorno
+const toggleBtn = document.getElementById('theme-toggle');
+toggleBtn.addEventListener('click', ()=>{
+  document.body.classList.toggle('dark-theme');
+  toggleBtn.textContent = document.body.classList.contains('dark-theme') ? '☀️' : '🌙';
+});
+
+// Hamburger menu
+const hamburger = document.querySelector(".hamburger");
+const navbar = document.querySelector(".navbar");
+hamburger.addEventListener("click", ()=>{
+  navbar.classList.toggle("active");
+  hamburger.classList.toggle("active");
+});
+
+// Dropdown lingua
+const langDropdown = document.querySelector(".lang-dropdown");
+const langBtn = langDropdown.querySelector(".lang-btn");
+langBtn.addEventListener("click", ()=> langDropdown.classList.toggle("active"));
+
+// Cambio lingua
+const elements = document.querySelectorAll('[data-lang-it]');
+const langOptions = document.querySelectorAll(".lang-menu li");
+langOptions.forEach(option=>{
+  option.addEventListener("click", ()=>{
+    const lang = option.dataset.lang;
+    elements.forEach(el=>{
+      const text = el.getAttribute('data-lang-'+lang);
+      if(text) el.textContent = text;
+    });
+    langBtn.textContent = option.textContent + " ▼";
+    langDropdown.classList.remove("active");
+  });
+});
+
+// Stelle animate
+const starsContainer = document.getElementById('stars');
+for(let i=0;i<100;i++){
+  const star = document.createElement('div');
+  star.classList.add('star');
+  star.style.left = `${Math.random()*100}%`;
+  star.style.top = `${Math.random()*100}%`;
+  star.style.animationDuration = `${5 + Math.random()*10}s`;
+  starsContainer.appendChild(star);
+}
+</script>
+
+</body>
+</html>

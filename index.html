@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual School Tour</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Sfondo stellato -->
+<div id="stars"></div>
+
+<!-- Navbar -->
+<header class="top-bar">
+  <div class="container nav-container">
+    <!-- Logo + testo -->
+    <div class="logo">
+      <img src="https://trello.com/1/cards/69ae7be875113b0b1b3698a0/attachments/69aec22692a8f9a75b82d0fa/download/ChatGPT_Image_9_mar_2026%2C_13_49_44.png" class="logo-img">
+      <span>Virtual School Tour</span>
+    </div>
+    
+    <!-- Menu Links -->
+    <nav class="navbar" aria-label="Navigazione principale">
+      <ul class="nav-links">
+        <li><a href="index.html" data-lang-it="Home" data-lang-en="Home" data-lang-de="Startseite">Home</a></li>
+        <li><a href="tour.html" data-lang-it="start-up" data-lang-en="start-up" data-lang-de="start-up">Start-up</a></li>
+        <li><a href="studenti.html" data-lang-it="Studenti" data-lang-en="Students" data-lang-de="Student">Team</a></li>
+      </ul>
+    </nav>
+
+    <!-- Lingua -->
+    <div class="lang-dropdown">
+      <button class="lang-btn">IT ▼</button>
+      <ul class="lang-menu">
+        <li data-lang="it">Italiano</li>
+        <li data-lang="en">English</li>
+        <li data-lang="de">Deutsch</li>
+      </ul>
+    </div>
+
+    <!-- Hamburger Mobile -->
+    <button class="hamburger" aria-label="Apri menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Toggle giorno/notte -->
+    <button id="theme-toggle">🌙</button>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1 data-lang-it="Esplora la Scuola in Realtà Virtuale"
+        data-lang-en="Explore the School in Virtual Reality"
+        data-lang-de="Erkunde die Schule in Virtueller Realität">
+      Esplora la Scuola in Realtà Virtuale
+    </h1>
+    <p data-lang-it="Un’esperienza immersiva e interattiva per visitare ogni aula e laboratorio con visori o dal tuo dispositivo."
+       data-lang-en="An immersive and interactive experience to explore every classroom and lab with VR headsets or your device."
+       data-lang-de="Eine immersive und interaktive Erfahrung, um jedes Klassenzimmer und Labor mit VR-Headsets oder Ihrem Gerät zu erkunden.">
+      Un’esperienza immersiva e interattiva per visitare ogni aula e laboratorio con visori o dal tuo dispositivo.
+    </p>
+    <a href="tour.html" class="btn btn-primary btn-3d glow-btn"
+       data-lang-it="Avvia il Tour"
+       data-lang-en="Start the Tour"
+       data-lang-de="Starte die Tour">
+      Avvia il Tour
+    </a>
+  </div>
+</section>
+
+<!-- Sezione Progetto Animata -->
+<section id="progetto" class="animated-block fade-on-scroll">
+  <div class="container">
+    <h2 data-lang-it="Il Progetto"
+        data-lang-en="The Project"
+        data-lang-de="Das Projekt">
+      Il Progetto
+    </h2>
+    <p data-lang-it="Il nostro progetto nasce all’interno dell’indirizzo di informatica della scuola e coinvolge gli studenti delle classi terza e quarta. L’obiettivo è sviluppare soluzioni digitali utili per la scuola sfruttando le competenze informatiche acquisite durante il percorso di studi."
+       data-lang-en="Our project is part of the computer science curriculum and involves third and fourth-year students, aiming to develop useful digital solutions for the school."
+       data-lang-de="Unser Projekt ist Teil des Informatikunterrichts und umfasst Schüler der dritten und vierten Klasse mit dem Ziel, nützliche digitale Lösungen für die Schule zu entwickeln.">
+      Il nostro progetto nasce all’interno dell’indirizzo di informatica della scuola e coinvolge gli studenti delle classi terza e quarta.
+    </p>
+    <p data-lang-it="Per organizzare il lavoro, la classe è stata divisa in due gruppi principali: Gruppo C# per strumenti scolastici e Gruppo PicoAI (il nostro) per progetti di realtà virtuale e intelligenza artificiale."
+       data-lang-en="The work is organized in two main groups: Group C# for school management tools, and Group PicoAI (our group) for virtual reality and AI projects."
+       data-lang-de="Die Arbeit ist in zwei Hauptgruppen organisiert: Gruppe C# für Schulverwaltungstools und Gruppe PicoAI (unsere Gruppe) für Virtual-Reality- und KI-Projekte.">
+      Per organizzare il lavoro, la classe è stata divisa in due gruppi principali: Gruppo C# per strumenti scolastici e Gruppo PicoAI (il nostro) per progetti di realtà virtuale e intelligenza artificiale.
+    </p>
+    <p data-lang-it="Durante lo sviluppo del progetto, gli studenti hanno lavorato in team su: creazione del sito web, logo, design grafico, foto per il tour e sviluppo dei personaggi virtuali."
+       data-lang-en="During development, students worked in teams on: website creation, logo, graphic design, photos for the tour, and virtual character development."
+       data-lang-de="Während der Entwicklung arbeiteten die Schüler in Teams an: Website-Erstellung, Logo, Grafikdesign, Fotos für die Tour und Entwicklung virtueller Charaktere.">
+      Durante lo sviluppo del progetto, gli studenti hanno lavorato in team su: creazione del sito web, logo, design grafico, foto per il tour e sviluppo dei personaggi virtuali.
+    </p>
+  </div>
+</section>
+
+<!-- Sezione Tour Animata -->
+<section id="tour-section" class="animated-block fade-on-scroll">
+  <div class="container">
+    <h2 data-lang-it="Tour Virtuale della Scuola"
+        data-lang-en="Virtual School Tour"
+        data-lang-de="Virtuelle Schulführung">
+      Tour Virtuale della Scuola
+    </h2>
+    <p data-lang-it="Il tour copre tutte le aule e laboratori: fisica, chimica, meccanica, elettronica, informatica, l’atrio e l’auditorium. Realizzato con CoSpaces e visori VR, permette un’esperienza immersiva unica."
+       data-lang-en="The tour covers all classrooms and labs: physics, chemistry, mechanics, electronics, computer science, the atrium and auditorium. Created with CoSpaces and VR headsets, it offers a unique immersive experience."
+       data-lang-de="Die Tour umfasst alle Klassenzimmer und Labore: Physik, Chemie, Mechanik, Elektronik, Informatik, Atrium und Auditorium. Erstellt mit CoSpaces und VR-Headsets bietet sie ein einzigartiges immersives Erlebnis.">
+      Il tour copre tutte le aule e laboratori: fisica, chimica, meccanica, elettronica, informatica, l’atrio e l’auditorium. Realizzato con CoSpaces e visori VR, permette un’esperienza immersiva unica.
+    </p>
+    <a href="tour.html" class="btn btn-primary btn-3d glow-btn"
+       data-lang-it="Avvia il Tour"
+       data-lang-en="Start the Tour"
+       data-lang-de="Starte die Tour">
+      Avvia il Tour
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Virtual School Tour. Tutti i diritti riservati.</p>
+    <div class="footer-links">
+      <a href="index.html" data-lang-it="Home" data-lang-en="Home" data-lang-de="Startseite">Home</a> |
+      <a href="progetto.html" data-lang-it="Progetto" data-lang-en="Project" data-lang-de="Projekt">Progetto</a> |
+      <a href="studenti.html" data-lang-it="Studenti" data-lang-en="Students" data-lang-de="Schüler">Studenti</a> |
+      <a href="tour.html" data-lang-it="Tour" data-lang-en="Tour" data-lang-de="Tour">Tour</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Script -->
+<script>
+// Fade in al scroll
+const faders = document.querySelectorAll('.fade-on-scroll');
+const options = { threshold: 0.2 };
+const appearOnScroll = new IntersectionObserver((entries, observer)=>{
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('fade-in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, options);
+faders.forEach(fader => appearOnScroll.observe(fader));
+
+// Toggle notte/giorno
+const toggleBtn = document.getElementById('theme-toggle');
+toggleBtn.addEventListener('click', () => {
+  document.body.classList.toggle('dark-theme');
+  toggleBtn.textContent = document.body.classList.contains('dark-theme') ? '☀️' : '🌙';
+});
+
+// Stelline animate
+const starsContainer = document.getElementById('stars');
+for(let i=0;i<100;i++){
+  const star = document.createElement('div');
+  star.classList.add('star');
+  star.style.left = `${Math.random()*100}%`;
+  star.style.top = `${Math.random()*100}%`;
+  star.style.animationDuration = `${5 + Math.random()*10}s`;
+  starsContainer.appendChild(star);
+}
+
+// Hamburger Navbar
+const hamburger = document.querySelector(".hamburger");
+const navbar = document.querySelector(".navbar");
+hamburger.addEventListener("click", () => {
+  navbar.classList.toggle("active");
+  hamburger.classList.toggle("active");
+});
+
+// Dropdown Lingua
+const langDropdown = document.querySelector(".lang-dropdown");
+const langBtn = langDropdown.querySelector(".lang-btn");
+langBtn.addEventListener("click", () => {
+  langDropdown.classList.toggle("active");
+});
+
+// Cambio lingua reale
+const elements = document.querySelectorAll('[data-lang-it]');
+const langOptions = document.querySelectorAll(".lang-menu li");
+langOptions.forEach(option => {
+  option.addEventListener("click", () => {
+    const lang = option.dataset.lang; // 'it','en','de'
+    elements.forEach(el => {
+      const text = el.getAttribute('data-lang-' + lang);
+      if(text) el.textContent = text;
+    });
+    langBtn.textContent = option.textContent + " ▼";
+    langDropdown.classList.remove("active");
+  });
+});
+</script>
+
+</body>
+</html>

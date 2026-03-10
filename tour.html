@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Studenti - Virtual School Tour</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#f5f4f1;
+color:#222;
+line-height:1.7;
+transition:0.4s;
+}
+
+/* DARK MODE */
+body.dark{
+background:#111;
+color:white;
+}
+
+body.dark .section{
+background:#1e1e1e;
+color:white;
+}
+
+body.dark .section h2{
+color:white;
+}
+
+body.dark .section p{
+color:white;
+}
+
+body.dark .role{
+background:#2a2a2a;
+color:white;
+}
+
+body.dark footer{
+background:#000;
+}
+
+/* NAVBAR GRIGIA SEMPRE */
+.top-bar{
+background:#1b1b1b; /* striscia invariata */
+padding:0.8rem 0;
+}
+
+.nav-container{
+display:flex;
+align-items:center;
+justify-content:space-between;
+max-width:1200px;
+margin:auto;
+padding:0 2rem;
+}
+
+.logo{
+display:flex;
+align-items:center;
+color:white;
+font-family:'Playfair Display',serif;
+font-size:1.8rem;
+font-weight:900;
+}
+
+.logo-img{
+height:45px;
+margin-right:10px;
+}
+
+.nav-links{
+display:flex;
+gap:2rem;
+list-style:none;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+font-weight:600;
+}
+
+/* HERO */
+.hero{
+height:30vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:url('https://images.unsplash.com/photo-1521790366075-5b3a3a3fa2f5?auto=format&fit=crop&w=1470&q=80')
+center/cover no-repeat;
+color:white;
+}
+
+.hero h1{
+font-family:'Playfair Display',serif;
+font-size:3rem;
+}
+
+/* SEZIONI */
+.section{
+max-width:900px;
+margin:3rem auto;
+padding:2rem;
+background:#e8e4da;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+.section h2{
+font-family:'Playfair Display',serif;
+font-size:1.9rem;
+margin-bottom:1rem;
+}
+
+.section p{
+font-size:1.15rem;
+line-height:1.9;
+}
+
+/* TEAM GRID */
+.team{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:1.5rem;
+margin-top:1.5rem;
+}
+
+.role{
+background:white;
+padding:1rem;
+border-radius:8px;
+text-align:center;
+box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+.role h3{
+font-size:1rem;
+margin-bottom:0.3rem;
+}
+
+.role p{
+font-size:0.9rem;
+}
+
+/* CONTROLLI */
+.controls{
+display:flex;
+align-items:center;
+gap:1rem;
+}
+
+.lang-select{
+padding:4px;
+border-radius:4px;
+}
+
+.theme-btn{
+background:none;
+border:none;
+font-size:1.2rem;
+cursor:pointer;
+color:white;
+}
+
+/* FOOTER */
+footer{
+background:#1b1b1b;
+color:white;
+padding:2rem;
+text-align:center;
+margin-top:3rem;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="top-bar">
+
+<div class="nav-container">
+
+<div class="logo">
+<img src="https://trello.com/1/cards/69ae7be875113b0b1b3698a0/attachments/69aec22692a8f9a75b82d0fa/download/ChatGPT_Image_9_mar_2026%2C_13_49_44.png" class="logo-img">
+<span>Virtual School Tour</span>
+</div>
+
+<ul class="nav-links">
+<li><a href="index.html" data-it="Home" data-en="Home" data-de="Startseite">Home</a></li>
+<li><a href="tour.html" data-it="Tour" data-en="Tour" data-de="Tour">Tour</a></li>
+<li><a href="studenti.html" data-it="Studenti" data-en="Students" data-de="Schüler">Studenti</a></li>
+</ul>
+
+<div class="controls">
+<select class="lang-select" id="lang">
+<option value="it">IT</option>
+<option value="en">EN</option>
+<option value="de">DE</option>
+</select>
+
+<button class="theme-btn" id="theme">🌙</button>
+</div>
+
+</div>
+
+</header>
+
+<section class="hero">
+<h1 
+data-it="Il Progetto degli Studenti"
+data-en="The Students Project"
+data-de="Das Studentenprojekt">
+Il Progetto degli Studenti
+</h1>
+</section>
+
+<section class="section">
+<h2 data-it="Il Progetto" data-en="The Project" data-de="Das Projekt">Il Progetto</h2>
+<p
+data-it="Il nostro progetto nasce all’interno dell’indirizzo di informatica della scuola e coinvolge gli studenti delle classi terza e quarta. L’attività viene sviluppata nell’ambito dei percorsi di PCTO (Percorsi per le Competenze Trasversali e per l’Orientamento), conosciuti anche come alternanza scuola-lavoro. L’obiettivo è applicare concretamente le competenze informatiche studiate durante il percorso scolastico, sviluppando soluzioni digitali utili per la scuola e simulando il funzionamento di un vero ambiente di lavoro tecnologico."
+data-en="Our project was created within the school's computer science program and involves students from the third and fourth classes. The activity is developed within the PCTO programs (school-work alternation). The goal is to practically apply the IT skills learned during the studies by developing useful digital solutions for the school."
+data-de="Unser Projekt entstand im Informatikzweig der Schule und umfasst Schüler der dritten und vierten Klassen. Die Aktivität wird im Rahmen des PCTO-Programms durchgeführt. Ziel ist es, die im Studium erworbenen Informatikkenntnisse praktisch anzuwenden und digitale Lösungen für die Schule zu entwickeln.">
+Il nostro progetto nasce all’interno dell’indirizzo di informatica della scuola e coinvolge gli studenti delle classi terza e quarta.
+</p>
+</section>
+
+<section class="section">
+<h2 data-it="Organizzazione del Team" data-en="Team Organization" data-de="Teamorganisation">Organizzazione del Team</h2>
+<p>
+Per rendere il progetto più organizzato, gli studenti lavorano seguendo una struttura simile a quella di una piccola azienda.  
+Il lavoro è coordinato da figure di responsabilità che gestiscono le attività dei diversi gruppi e organizzano le fasi di sviluppo del progetto.
+</p>
+<div class="team">
+<div class="role">
+<h3>Producer</h3>
+<p data-it="Coordina il progetto e supervisiona il lavoro dei team." data-en="Coordinates the project and supervises the team work." data-de="Koordiniert das Projekt und überwacht die Teamarbeit.">Coordina il progetto e supervisiona il lavoro dei team.</p>
+</div>
+<div class="role">
+<h3>Co-Producer</h3>
+<p data-it="Supporta il Producer nell'organizzazione e nella gestione del progetto." data-en="Supports the Producer in organizing and managing the project." data-de="Unterstützt den Producer bei der Organisation und Verwaltung des Projekts.">Supporta il Producer nell'organizzazione e nella gestione del progetto.</p>
+</div>
+<div class="role">
+<h3 data-it="Lavoratori" data-en="Workers" data-de="Mitarbeiter">Lavoratori</h3>
+</div>
+</div>
+</section>
+
+<section class="section">
+<h2 data-it="Gruppo C#" data-en="C# Group" data-de="C# Gruppe">Gruppo C#</h2>
+<p data-it="Il Gruppo C# si occupa dello sviluppo di strumenti pratici per migliorare la gestione delle informazioni scolastiche. Il team sta sviluppando un sito web e un’applicazione che permette a studenti e docenti di consultare in modo semplice e veloce le sostituzioni dei professori." data-en="The C# Group develops practical tools to improve school information management. The team is developing a website and an application that allows students and teachers to easily check teacher substitutions." data-de="Die C# Gruppe entwickelt praktische Werkzeuge zur Verbesserung der Schulverwaltung. Das Team entwickelt eine Website und eine Anwendung, mit der Schüler und Lehrer schnell Vertretungen einsehen können.">
+Il Gruppo C# si occupa dello sviluppo di strumenti pratici per migliorare la gestione delle informazioni scolastiche.
+Il team sta sviluppando un sito web e un’applicazione che permette a studenti e docenti di consultare in modo semplice e veloce le sostituzioni dei professori.
+</p>
+</section>
+
+<section class="section">
+<h2 data-it="Gruppo PicoAI" data-en="PicoAI Group" data-de="PicoAI Gruppe">Gruppo PicoAI</h2>
+<p data-it="Il Gruppo PicoAI lavora su progetti innovativi basati sulla realtà virtuale e sull’intelligenza artificiale. L’obiettivo è sviluppare nuove modalità digitali per esplorare e conoscere la scuola, creando esperienze immersive come il Virtual School Tour. Attraverso tecnologie moderne, gli utenti possono visitare virtualmente gli ambienti dell’istituto e scoprire le attività della scuola in modo interattivo." data-en="The PicoAI Group works on innovative projects based on virtual reality and artificial intelligence. The goal is to develop new digital ways to explore and learn about the school, creating immersive experiences like the Virtual School Tour. Using modern technologies, users can virtually visit the school environments and discover school activities interactively." data-de="Die PicoAI Gruppe arbeitet an innovativen Projekten mit Virtual Reality und künstlicher Intelligenz. Ziel ist es, neue digitale Möglichkeiten zu entwickeln, die Schule zu erkunden und kennenzulernen, mit immersiven Erfahrungen wie der virtuellen Schultour. Mit modernen Technologien können Benutzer die Schulumgebungen virtuell besuchen und die Aktivitäten der Schule interaktiv entdecken.">
+Il Gruppo PicoAI lavora su progetti innovativi basati sulla realtà virtuale e sull’intelligenza artificiale.
+L’obiettivo è sviluppare nuove modalità digitali per esplorare e conoscere la scuola, creando esperienze immersive come il Virtual School Tour.  
+Attraverso tecnologie moderne, gli utenti possono visitare virtualmente gli ambienti dell’istituto e scoprire le attività della scuola in modo interattivo.
+</p>
+</section>
+
+<footer>
+<p>© 2026 Virtual School Tour</p>
+</footer>
+
+<script>
+/* DARK MODE */
+const btn=document.getElementById("theme");
+btn.onclick=()=>{
+document.body.classList.toggle("dark");
+btn.textContent=document.body.classList.contains("dark")?"☀️":"🌙";
+}
+
+/* LINGUA */
+const langSelect=document.getElementById("lang");
+langSelect.addEventListener("change",()=>{
+const lang=langSelect.value;
+document.querySelectorAll("[data-"+lang+"]").forEach(el=>{
+el.textContent=el.getAttribute("data-"+lang);
+});
+});
+</script>
+
+</body>
+</html>
